@@ -13,6 +13,15 @@ npm run web
 
 For iOS or Android, use `npm start` and open the project in Expo Go, or run the platform-specific Expo command.
 
+## Install on your phone
+
+The deployed website can be added to your home screen as an app:
+
+- **Android:** Open the site in Chrome, tap the menu, then choose **Install app** or **Add to Home screen**.
+- **iPhone:** Open the site in Safari, tap **Share**, then choose **Add to Home Screen**. Enable **Open as Web App** if that option appears.
+
+The home-screen app opens without browser controls. It still needs an internet connection to load the site.
+
 ## Online accounts and leaderboard
 
 Supabase email/password authentication and a username-ranked score leaderboard are supported. Follow [SUPABASE_SETUP.md](SUPABASE_SETUP.md) to create the required table and configure the app. Without Supabase configuration, the app offers an offline preview; its scores are not synced.

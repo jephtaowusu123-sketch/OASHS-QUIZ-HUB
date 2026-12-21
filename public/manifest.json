@@ -1,0 +1,19 @@
+{
+  "name": "OASHS Quiz Hub",
+  "short_name": "OASHS Quiz",
+  "description": "Practice Biology, Physics, Chemistry, and Mathematics with OASHS Quiz Hub.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0B1F3A",
+  "background_color": "#0B1F3A",
+  "icons": [
+    {
+      "src": "./pwa-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
