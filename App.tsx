@@ -658,6 +658,7 @@ export default function App() {
   async function completeSignIn(session: AuthSession) {
     setAccessToken(session.access_token);
     setUserId(session.user.id);
+    setPassword("");
     let profile = await getProfile(session.user.id, session.access_token);
     if (!profile) {
       const newUsername = session.user.user_metadata?.username || `student-${session.user.id.slice(0, 8)}`;
@@ -680,10 +681,6 @@ export default function App() {
   async function submitAuth() {
     const normalizedEmail = email.trim().toLowerCase();
     const normalizedUsername = username.trim();
-    if (!isSupabaseConfigured) {
-      Alert.alert("Online account setup needed", "Follow SUPABASE_SETUP.md to connect the app to Supabase.");
-      return;
-    }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
       Alert.alert("Check your email", "Enter a valid email address.");
       return;
@@ -694,6 +691,25 @@ export default function App() {
     }
     if (authMode === "sign-up" && (normalizedUsername.length < 3 || normalizedUsername.length > 24)) {
       Alert.alert("Check your username", "Username must be between 3 and 24 characters.");
+      return;
+    }
+
+    if (!isSupabaseConfigured) {
+      if (authMode === "sign-up") {
+        Alert.alert(
+          "Online account setup needed",
+          "Account creation is not connected yet. You can enter the offline preview with a valid email and password.",
+        );
+        return;
+      }
+      setEmail(normalizedEmail);
+      setUsername(normalizedEmail.split("@")[0]);
+      setPassword("");
+      setScore(0);
+      setAccessToken(null);
+      setUserId(null);
+      setLeaderboard([]);
+      setSignedIn(true);
       return;
     }
 
@@ -731,16 +747,6 @@ export default function App() {
         error instanceof Error ? error.message : "Please try again.",
       );
     }
-  }
-
-  function continueInDemoMode() {
-    setUsername("Demo Student");
-    setEmail("");
-    setScore(0);
-    setAccessToken(null);
-    setUserId(null);
-    setLeaderboard([]);
-    setSignedIn(true);
   }
 
   function chooseAnswer(index: number) {
@@ -804,6 +810,11 @@ export default function App() {
             <Text style={styles.welcomeSubtitle}>
               {authMode === "sign-in" ? "Sign in to continue your challenge" : "Choose a username for the leaderboard"}
             </Text>
+            {!isSupabaseConfigured && (
+              <Text style={styles.offlineNotice}>
+                Offline preview: use any valid email and a password of 6+ characters. Your account and scores will not be saved online.
+              </Text>
+            )}
 
             {authMode === "sign-up" && (
               <>
@@ -849,7 +860,9 @@ export default function App() {
 
             <Pressable onPress={submitAuth} disabled={authLoading} style={styles.primaryButton}>
               <Text style={styles.primaryButtonText}>
-                {authLoading ? "Connecting..." : authMode === "sign-in" ? "Sign In" : "Create Account"}
+                {authLoading ? "Connecting..." : authMode === "sign-in" && !isSupabaseConfigured
+                  ? "Sign In to Offline Preview"
+                  : authMode === "sign-in" ? "Sign In" : "Create Account"}
               </Text>
             </Pressable>
             <Pressable
@@ -860,12 +873,6 @@ export default function App() {
                 {authMode === "sign-in" ? "Create an account" : "Already have an account? Sign in"}
               </Text>
             </Pressable>
-            {!isSupabaseConfigured && (
-              <Pressable onPress={continueInDemoMode} style={styles.demoButton}>
-                <Text style={styles.demoButtonText}>Continue in offline preview</Text>
-                <Text style={styles.demoHint}>Practice only · scores will not sync online</Text>
-              </Pressable>
-            )}
           </View>
         </KeyboardAvoidingView>
       </SafeAreaView>
@@ -1135,9 +1142,7 @@ const styles = StyleSheet.create({
   primaryButton: { height: 54, borderRadius: 12, backgroundColor: "#F5B942", alignItems: "center", justifyContent: "center" },
   primaryButtonText: { color: "#102542", fontSize: 16, fontWeight: "800" },
   createAccount: { color: "#2F5F97", textAlign: "center", marginTop: 17, fontWeight: "700" },
-  demoButton: { alignItems: "center", borderTopWidth: 1, borderTopColor: "#E8EDF4", marginTop: 18, paddingTop: 16 },
-  demoButtonText: { color: "#31577F", fontWeight: "800" },
-  demoHint: { color: "#8A96A8", fontSize: 11, marginTop: 5, textAlign: "center" },
+  offlineNotice: { color: "#8A6518", backgroundColor: "#FFF7DF", borderRadius: 9, padding: 10, fontSize: 12, lineHeight: 18, marginBottom: 16 },
 
   appPage: { flex: 1, backgroundColor: "#F4F7FB" },
   homeContent: { paddingHorizontal: 20, paddingTop: 18, paddingBottom: 115 },
