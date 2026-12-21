@@ -1,9 +1,12 @@
 {
   "expo": {
-    "name": "nsmq-app",
-    "slug": "nsmq-app",
+    "name": "OASHS QUIZ HUB",
+    "slug": "oashs-quiz-hub",
     "version": "1.0.0",
     "orientation": "portrait",
+    "experiments": {
+      "baseUrl": "/OASHS-QUIZ-HUB"
+    },
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
