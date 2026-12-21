@@ -22,7 +22,17 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "name": "OASHS Quiz Hub",
+      "shortName": "OASHS Quiz",
+      "lang": "en",
+      "scope": "./",
+      "startUrl": "./",
+      "display": "standalone",
+      "orientation": "portrait",
+      "themeColor": "#0B1F3A",
+      "backgroundColor": "#0B1F3A",
+      "description": "Practice Biology, Physics, Chemistry, and Mathematics with OASHS Quiz Hub."
     }
   }
 }
