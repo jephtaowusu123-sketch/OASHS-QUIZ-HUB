@@ -2,6 +2,8 @@
 
 A cross-platform Expo quiz app for Ghana SHS Biology, Physics, Chemistry, and Mathematics. Each subject has 1,008 questions across multiple choice, true/false, riddles, and daily problems. The daily problem rotates through a 1,008-question bank.
 
+Riddles reveal five clues one at a time and accept typed answers; an incorrect answer reveals the solution.
+
 ## Run locally
 
 ```sh
