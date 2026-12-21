@@ -2,6 +2,7 @@ import { StatusBar } from "expo-status-bar";
 import { useMemo, useState } from "react";
 import {
   Alert,
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -1087,7 +1088,11 @@ export default function App() {
               <Text style={styles.today}>Ready for today&apos;s challenge?</Text>
             </View>
             <View style={styles.avatar}>
-              <Text style={styles.avatarText}>KC</Text>
+              <Image
+                source={require("./assets/school-crest.jpg")}
+                style={styles.avatarImage}
+                resizeMode="cover"
+              />
             </View>
           </View>
 
@@ -1205,7 +1210,13 @@ export default function App() {
         <ScrollView contentContainerStyle={styles.tabContent}>
           <Text style={styles.tabTitle}>Profile</Text>
           <View style={styles.profileCard}>
-            <View style={styles.profileAvatar}><Text style={styles.profileAvatarText}>{username.charAt(0).toUpperCase()}</Text></View>
+            <View style={styles.profileAvatar}>
+              <Image
+                source={require("./assets/school-crest.jpg")}
+                style={styles.profileAvatarImage}
+                resizeMode="cover"
+              />
+            </View>
             <Text style={styles.profileName}>{username}</Text>
             {email ? <Text style={styles.profileEmail}>{email}</Text> : <Text style={styles.profileEmail}>Offline preview</Text>}
           </View>
@@ -1274,8 +1285,8 @@ const styles = StyleSheet.create({
   topRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   hello: { color: "#14243B", fontSize: 22, fontWeight: "800" },
   today: { color: "#7A899D", marginTop: 4, fontSize: 13 },
-  avatar: { width: 46, height: 46, borderRadius: 23, backgroundColor: "#122E50", alignItems: "center", justifyContent: "center" },
-  avatarText: { color: "#FFF", fontWeight: "800" },
+  avatar: { width: 46, height: 46, borderRadius: 23, backgroundColor: "#FFF", alignItems: "center", justifyContent: "center", overflow: "hidden", borderWidth: 1, borderColor: "#E1E7EF" },
+  avatarImage: { width: "100%", height: "100%" },
   statsRow: { flexDirection: "row", gap: 8, marginTop: 18 },
   statCard: { flex: 1, minWidth: 0, height: 102, backgroundColor: "#FFF", borderRadius: 14, alignItems: "center", justifyContent: "center", borderWidth: 1, borderColor: "#EDF1F6" },
   statIcon: { color: "#F5B942", fontSize: 15, marginBottom: 3 },
@@ -1335,8 +1346,8 @@ const styles = StyleSheet.create({
   leaderName: { flex: 1, marginLeft: 12, color: "#26384F", fontWeight: "700" },
   leaderPoints: { color: "#B47B12", fontWeight: "800", fontSize: 12 },
   profileCard: { backgroundColor: "#FFF", borderRadius: 16, alignItems: "center", paddingVertical: 28, marginTop: 4 },
-  profileAvatar: { width: 76, height: 76, borderRadius: 38, backgroundColor: "#153557", alignItems: "center", justifyContent: "center" },
-  profileAvatarText: { color: "#FFF", fontSize: 22, fontWeight: "800" },
+  profileAvatar: { width: 76, height: 76, borderRadius: 38, backgroundColor: "#FFF", alignItems: "center", justifyContent: "center", overflow: "hidden", borderWidth: 1, borderColor: "#E1E7EF" },
+  profileAvatarImage: { width: "100%", height: "100%" },
   profileName: { color: "#1C3452", fontSize: 18, fontWeight: "800", marginTop: 12 },
   profileEmail: { color: "#7A899D", marginTop: 5 },
   signOutButton: { height: 52, borderRadius: 12, borderWidth: 1, borderColor: "#DFE6EE", alignItems: "center", justifyContent: "center", marginTop: 16, backgroundColor: "#FFF" },
