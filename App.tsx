@@ -822,6 +822,17 @@ export default function App() {
     }
   }
 
+  async function contactCreator() {
+    try {
+      await Linking.openURL("mailto:jephtaowusu123@gmail.com");
+    } catch (error) {
+      Alert.alert(
+        "Could not open email",
+        error instanceof Error ? error.message : "Please try again.",
+      );
+    }
+  }
+
   async function deleteSignedInAccount() {
     if (!accessToken) return;
     setAuthLoading(true);
@@ -1296,6 +1307,15 @@ export default function App() {
             <Text style={styles.profileName}>{username}</Text>
             {email ? <Text style={styles.profileEmail}>{email}</Text> : <Text style={styles.profileEmail}>Offline preview</Text>}
           </View>
+          <View style={styles.aboutCard}>
+            <Text style={styles.aboutTitle}>About OASHS Quiz Room</Text>
+            <Text style={styles.aboutText}>
+              Created by Jephta Korankye, a Science 2 student at Okomfo Anokye Senior High School, to guide his quiz mates.
+            </Text>
+            <Pressable onPress={() => void contactCreator()} accessibilityRole="link">
+              <Text style={styles.aboutEmail}>jephtaowusu123@gmail.com</Text>
+            </Pressable>
+          </View>
           <Pressable
             onPress={() => {
               setSignedIn(false);
@@ -1443,6 +1463,10 @@ const styles = StyleSheet.create({
   profileAvatarImage: { width: "100%", height: "100%" },
   profileName: { color: "#1C3452", fontSize: 18, fontWeight: "800", marginTop: 12 },
   profileEmail: { color: "#7A899D", marginTop: 5 },
+  aboutCard: { backgroundColor: "#FFF", borderRadius: 16, padding: 18, marginTop: 14 },
+  aboutTitle: { color: "#1C3452", fontSize: 16, fontWeight: "800" },
+  aboutText: { color: "#65768A", lineHeight: 20, marginTop: 8 },
+  aboutEmail: { color: "#2F5F97", fontWeight: "700", marginTop: 10, textDecorationLine: "underline" },
   signOutButton: { height: 52, borderRadius: 12, borderWidth: 1, borderColor: "#DFE6EE", alignItems: "center", justifyContent: "center", marginTop: 16, backgroundColor: "#FFF" },
   signOutText: { color: "#A74343", fontWeight: "800" },
   deleteAccountButton: { height: 52, borderRadius: 12, borderWidth: 1, borderColor: "#B43A3A", alignItems: "center", justifyContent: "center", marginTop: 12, backgroundColor: "#FFF" },
