@@ -1,7 +1,7 @@
 {
-  "name": "OASHS Quiz Hub",
+  "name": "OASHS Quiz Room",
   "short_name": "OASHS Quiz",
-  "description": "Practice Biology, Physics, Chemistry, and Mathematics with OASHS Quiz Hub.",
+  "description": "Practice Biology, Physics, Chemistry, and Mathematics with OASHS Quiz Room.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "OASHS QUIZ HUB",
+    "name": "OASHS QUIZ ROOM",
     "slug": "oashs-quiz-hub",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,9 +10,11 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
+      "bundleIdentifier": "com.jephtaowusu123.oashsquizroom",
       "supportsTablet": true
     },
     "android": {
+      "package": "com.jephtaowusu123.oashsquizroom",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -23,7 +25,7 @@
     },
     "web": {
       "favicon": "./assets/favicon.png",
-      "name": "OASHS Quiz Hub",
+      "name": "OASHS Quiz Room",
       "shortName": "OASHS Quiz",
       "lang": "en",
       "scope": "./",
@@ -32,7 +34,7 @@
       "orientation": "portrait",
       "themeColor": "#0B1F3A",
       "backgroundColor": "#0B1F3A",
-      "description": "Practice Biology, Physics, Chemistry, and Mathematics with OASHS Quiz Hub."
+      "description": "Practice Biology, Physics, Chemistry, and Mathematics with OASHS Quiz Room."
     }
   }
 }
