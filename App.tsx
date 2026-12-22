@@ -880,7 +880,7 @@ export default function App() {
           <View style={styles.brandMark}>
             <Text style={styles.brandAtom}>OA</Text>
           </View>
-          <Text style={styles.loginTitle}>OASHS QUIZ HUB</Text>
+          <Text style={styles.loginTitle}>OASHS QUIZ ROOM</Text>
           <Text style={styles.loginSubtitle}>Ghana SHS Science & Mathematics Practice</Text>
 
           <View style={styles.loginCard}>
