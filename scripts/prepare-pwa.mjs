@@ -24,7 +24,7 @@ function addOrReplaceHeadTag(pattern, tag) {
 addOrReplaceHeadTag(/<link\b(?=[^>]*\brel=["']manifest["'])[^>]*>/i, '<link rel="manifest" href="./manifest.json">');
 addOrReplaceHeadTag(/<link\b(?=[^>]*\brel=["']apple-touch-icon["'])[^>]*>/i, '<link rel="apple-touch-icon" href="./pwa-icon.png">');
 addOrReplaceHeadTag(/<meta\b(?=[^>]*\bname=["']apple-mobile-web-app-capable["'])[^>]*>/i, '<meta name="apple-mobile-web-app-capable" content="yes">');
-addOrReplaceHeadTag(/<meta\b(?=[^>]*\bname=["']apple-mobile-web-app-title["'])[^>]*>/i, '<meta name="apple-mobile-web-app-title" content="OASHS Quiz Hub">');
+addOrReplaceHeadTag(/<meta\b(?=[^>]*\bname=["']apple-mobile-web-app-title["'])[^>]*>/i, '<meta name="apple-mobile-web-app-title" content="OASHS Quiz Room">');
 addOrReplaceHeadTag(/<meta\b(?=[^>]*\bname=["']apple-mobile-web-app-status-bar-style["'])[^>]*>/i, '<meta name="apple-mobile-web-app-status-bar-style" content="default">');
 
 await writeFile(resolve(distDir, 'index.html'), html);

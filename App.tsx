@@ -4,6 +4,7 @@ import {
   Alert,
   Image,
   KeyboardAvoidingView,
+  Linking,
   Platform,
   Pressable,
   SafeAreaView,
@@ -15,6 +16,7 @@ import {
 } from "react-native";
 import {
   createProfile,
+  deleteAccount as deleteSupabaseAccount,
   getLeaderboard,
   getProfile,
   isSupabaseConfigured,
@@ -27,6 +29,7 @@ import {
 
 type QuizType = "Multiple Choice" | "Riddle" | "True / False" | "Problem of the Day";
 type Subject = "Biology" | "Physics" | "Chemistry" | "Mathematics";
+const PRIVACY_POLICY_URL = "https://jephtaowusu123-sketch.github.io/OASHS-QUIZ-HUB/privacy-policy.html";
 
 type Question = {
   id: number;
@@ -676,6 +679,7 @@ export default function App() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [ageConfirmed, setAgeConfirmed] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
   const [accessToken, setAccessToken] = useState<string | null>(null);
   const [userId, setUserId] = useState<string | null>(null);
@@ -743,6 +747,10 @@ export default function App() {
       Alert.alert("Check your password", "Password must be at least 6 characters.");
       return;
     }
+    if (authMode === "sign-up" && !ageConfirmed) {
+      Alert.alert("Age requirement", "You must confirm that you are at least 13 years old to create an account.");
+      return;
+    }
     if (authMode === "sign-up" && (normalizedUsername.length < 3 || normalizedUsername.length > 24)) {
       Alert.alert("Check your username", "Username must be between 3 and 24 characters.");
       return;
@@ -801,6 +809,57 @@ export default function App() {
         error instanceof Error ? error.message : "Please try again.",
       );
     }
+  }
+
+  async function openPrivacyPolicy() {
+    try {
+      await Linking.openURL(PRIVACY_POLICY_URL);
+    } catch (error) {
+      Alert.alert(
+        "Could not open privacy policy",
+        error instanceof Error ? error.message : "Please try again.",
+      );
+    }
+  }
+
+  async function deleteSignedInAccount() {
+    if (!accessToken) return;
+    setAuthLoading(true);
+    try {
+      await deleteSupabaseAccount(accessToken);
+      setSignedIn(false);
+      setAccessToken(null);
+      setUserId(null);
+      setUsername("");
+      setEmail("");
+      setPassword("");
+      setScore(0);
+      setLeaderboard([]);
+      setAuthMode("sign-in");
+      setActiveTab("Home");
+      Alert.alert("Account deleted", "Your account and leaderboard profile have been deleted.");
+    } catch (error) {
+      Alert.alert(
+        "Account deletion failed",
+        error instanceof Error ? error.message : "Please try again.",
+      );
+    } finally {
+      setAuthLoading(false);
+    }
+  }
+
+  function confirmDeleteAccount() {
+    const message = "Delete your account and leaderboard profile? This cannot be undone.";
+    if (Platform.OS === "web") {
+      if (typeof window !== "undefined" && window.confirm(message)) {
+        void deleteSignedInAccount();
+      }
+      return;
+    }
+    Alert.alert("Delete account?", message, [
+      { text: "Cancel", style: "cancel" },
+      { text: "Delete account", style: "destructive", onPress: () => void deleteSignedInAccount() },
+    ]);
   }
 
   function recordCorrectAnswer() {
@@ -906,6 +965,17 @@ export default function App() {
                   maxLength={24}
                   style={styles.input}
                 />
+                <Pressable
+                  accessibilityRole="checkbox"
+                  accessibilityState={{ checked: ageConfirmed }}
+                  onPress={() => setAgeConfirmed((confirmed) => !confirmed)}
+                  style={styles.ageConfirmation}
+                >
+                  <View style={[styles.ageCheckbox, ageConfirmed && styles.ageCheckboxChecked]}>
+                    {ageConfirmed && <Text style={styles.ageCheckmark}>✓</Text>}
+                  </View>
+                  <Text style={styles.ageConfirmationText}>I confirm I am at least 13 years old.</Text>
+                </Pressable>
               </>
             )}
 
@@ -944,7 +1014,10 @@ export default function App() {
               </Text>
             </Pressable>
             <Pressable
-              onPress={() => setAuthMode((mode) => mode === "sign-in" ? "sign-up" : "sign-in")}
+              onPress={() => {
+                setAgeConfirmed(false);
+                setAuthMode((mode) => mode === "sign-in" ? "sign-up" : "sign-in");
+              }}
               disabled={authLoading}
             >
               <Text style={styles.createAccount}>
@@ -952,6 +1025,9 @@ export default function App() {
               </Text>
             </Pressable>
           </View>
+          <Pressable onPress={() => void openPrivacyPolicy()} accessibilityRole="link">
+            <Text style={styles.privacyLink}>Privacy Policy</Text>
+          </Pressable>
         </KeyboardAvoidingView>
       </SafeAreaView>
     );
@@ -1232,6 +1308,17 @@ export default function App() {
           >
             <Text style={styles.signOutText}>Sign Out</Text>
           </Pressable>
+          {accessToken && (
+            <Pressable
+              onPress={confirmDeleteAccount}
+              disabled={authLoading}
+              style={[styles.deleteAccountButton, authLoading && styles.disabledButton]}
+            >
+              <Text style={styles.deleteAccountText}>
+                {authLoading ? "Deleting account..." : "Delete account"}
+              </Text>
+            </Pressable>
+          )}
         </ScrollView>
       )}
 
@@ -1278,6 +1365,12 @@ const styles = StyleSheet.create({
   primaryButton: { height: 54, borderRadius: 12, backgroundColor: "#F5B942", alignItems: "center", justifyContent: "center" },
   primaryButtonText: { color: "#102542", fontSize: 16, fontWeight: "800" },
   createAccount: { color: "#2F5F97", textAlign: "center", marginTop: 17, fontWeight: "700" },
+  ageConfirmation: { flexDirection: "row", alignItems: "center", marginTop: 2, marginBottom: 16 },
+  ageCheckbox: { width: 22, height: 22, borderWidth: 1, borderColor: "#94A3B8", borderRadius: 5, alignItems: "center", justifyContent: "center", marginRight: 9 },
+  ageCheckboxChecked: { backgroundColor: "#2F5F97", borderColor: "#2F5F97" },
+  ageCheckmark: { color: "#FFF", fontSize: 14, fontWeight: "800" },
+  ageConfirmationText: { color: "#26384F", fontSize: 13, flex: 1 },
+  privacyLink: { color: "#D6E1EE", textDecorationLine: "underline", textAlign: "center", marginTop: 14, fontSize: 13 },
   offlineNotice: { color: "#8A6518", backgroundColor: "#FFF7DF", borderRadius: 9, padding: 10, fontSize: 12, lineHeight: 18, marginBottom: 16 },
 
   appPage: { flex: 1, backgroundColor: "#F4F7FB" },
@@ -1352,6 +1445,9 @@ const styles = StyleSheet.create({
   profileEmail: { color: "#7A899D", marginTop: 5 },
   signOutButton: { height: 52, borderRadius: 12, borderWidth: 1, borderColor: "#DFE6EE", alignItems: "center", justifyContent: "center", marginTop: 16, backgroundColor: "#FFF" },
   signOutText: { color: "#A74343", fontWeight: "800" },
+  deleteAccountButton: { height: 52, borderRadius: 12, borderWidth: 1, borderColor: "#B43A3A", alignItems: "center", justifyContent: "center", marginTop: 12, backgroundColor: "#FFF" },
+  deleteAccountText: { color: "#A12626", fontWeight: "800" },
+  disabledButton: { opacity: 0.6 },
 
   practiceHeader: { height: 72, backgroundColor: "#FFF", borderBottomWidth: 1, borderBottomColor: "#E8EDF4", flexDirection: "row", alignItems: "center", paddingHorizontal: 16 },
   backButton: { width: 38, height: 38, borderRadius: 19, backgroundColor: "#F1F4F8", alignItems: "center", justifyContent: "center", marginRight: 10 },

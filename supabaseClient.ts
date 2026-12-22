@@ -22,6 +22,7 @@ type AuthResponse = {
   msg?: string;
   message?: string;
   error_description?: string;
+  error?: string;
 };
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
@@ -54,7 +55,7 @@ async function request<T>(
   const text = await response.text();
   const data = text ? JSON.parse(text) as T & AuthResponse : {} as T & AuthResponse;
   if (!response.ok) {
-    throw new Error(data.msg ?? data.message ?? data.error_description ?? `Request failed (${response.status}).`);
+    throw new Error(data.msg ?? data.message ?? data.error_description ?? data.error ?? `Request failed (${response.status}).`);
   }
   return data;
 }
@@ -76,6 +77,12 @@ export async function signIn(email: string, password: string): Promise<AuthSessi
   });
   if (!result.access_token || !result.user) throw new Error("Sign-in did not return a user session.");
   return { access_token: result.access_token, user: result.user };
+}
+
+export async function deleteAccount(token: string): Promise<void> {
+  await request<unknown>("/functions/v1/delete-account", token, {
+    method: "POST",
+  });
 }
 
 export async function getProfile(userId: string, token: string): Promise<LeaderboardEntry | null> {

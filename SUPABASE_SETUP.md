@@ -10,4 +10,15 @@ The app uses Supabase Auth for email/password accounts and a private-email, publ
 
 Students can register with a username, email, and password. If email confirmation is enabled in Supabase, they must confirm their address and then sign in. The leaderboard reads usernames and scores ordered by score; the email address remains account-only.
 
+Online account signup is restricted to people aged 13 or older. The app requires new users to confirm their age before creating an account.
+
+## Account deletion
+
+The Profile screen includes a delete-account action for signed-in online users. Deploy its Edge Function; it reads `SUPABASE_SERVICE_ROLE_KEY` from the Supabase Edge Function runtime. Keep this key server-side:
+
+1. Deploy with `npx supabase functions deploy delete-account --project-ref YOUR_PROJECT_REF`.
+2. Confirm the Edge Function has access to the project `SUPABASE_SERVICE_ROLE_KEY` secret. Never expose this key in the app, `.env`, or GitHub Actions web-build variables.
+
+The function validates the caller's access token, deletes only that authenticated user, and the foreign key in `supabase/schema.sql` cascades deletion to their leaderboard profile. Offline-preview users have no server account to delete.
+
 This prototype writes scores from the app after correct answers. For a public competition, move score validation to a trusted server so modified clients cannot submit inflated scores.

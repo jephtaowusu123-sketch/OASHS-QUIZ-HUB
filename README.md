@@ -26,6 +26,8 @@ The home-screen app opens without browser controls. It still needs an internet c
 
 Supabase email/password authentication and a username-ranked score leaderboard are supported. Follow [SUPABASE_SETUP.md](SUPABASE_SETUP.md) to create the required table and configure the app. Without Supabase configuration, the app offers an offline preview; its scores are not synced.
 
+The [privacy policy](https://jephtaowusu123-sketch.github.io/OASHS-QUIZ-HUB/privacy-policy.html) describes account data, the public leaderboard, and account deletion.
+
 ## Deployment
 
 Push to `main` to build and deploy the web app to GitHub Pages. Configure the GitHub Pages source to use GitHub Actions if prompted. The project site is served from `/OASHS-QUIZ-HUB/`.
